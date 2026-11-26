@@ -10,6 +10,29 @@ Puedes descargar los binarios listos para instalar desde la sección de [Release
 - `BitwigAndroidMixer-v1.0.0-eink.apk` — Aplicación Android optimizada para pantallas **E-Ink** (alto contraste blanco/negro, sin animaciones de ripple ni sombras; puede instalarse en paralelo con la versión estándar).
 - `BitwigAndroidMixer.bwextension` — Extensión para Bitwig Studio.
 
+## Capturas de pantalla
+
+### Vistas horizontales
+
+| Mixer | Clip Launcher |
+| :---: | :---: |
+| <img src="docs/screenshots/mixer-landscape.jpg" alt="Mixer horizontal" width="420" /> | <img src="docs/screenshots/clips-launcher.jpg" alt="Clip Launcher" width="420" /> |
+
+<p align="center">
+  <img src="docs/screenshots/midi-keyboard.jpg" alt="MIDI Teclado" width="620" /><br />
+  <em>MIDI — Teclado táctil</em>
+</p>
+
+### Vistas verticales
+
+| Mixer | Sends & FX (Pad XY) | FX Macros |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/mixer-portrait.jpg" alt="Mixer vertical" width="240" /> | <img src="docs/screenshots/sends-fx.jpg" alt="Sends y FX" width="240" /> | <img src="docs/screenshots/sends-fx-macros.jpg" alt="Macros FX" width="240" /> |
+
+| MIDI — Drum Pads | MIDI — Acordes |
+| :---: | :---: |
+| <img src="docs/screenshots/midi-pads.jpg" alt="MIDI Drum Pads" width="240" /> | <img src="docs/screenshots/midi-chords.jpg" alt="MIDI Acordes" width="240" /> |
+
 ## Estructura del proyecto
 
 - `bitwig-extension/` — Extensión Java para Bitwig Studio (`BitwigAndroidMixer.bwextension`). Expone un servidor WebSocket en el puerto `8090` con estado en tiempo real (~30 Hz) y control bidireccional.
