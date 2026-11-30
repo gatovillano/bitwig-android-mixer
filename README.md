@@ -1,67 +1,67 @@
 # Bitwig Android Mixer
 
-Controlador remoto táctil para mezclar y tocar música en **Bitwig Studio** desde **Android** (Kotlin + Jetpack Compose) mediante una extensión propia de Bitwig con servidor WebSocket en red local. Incluye una variante dedicada optimizada para pantallas **E-Ink**.
+Touch remote controller for mixing and performing music in **Bitwig Studio** from **Android** (Kotlin + Jetpack Compose) using a custom Bitwig extension with a local network WebSocket server. Includes a dedicated build optimized for **E-Ink** displays.
 
-## Descarga rápida
+## Quick Download
 
-Puedes descargar los binarios listos para instalar desde la sección de [Releases](https://github.com/gatovillano/bitwig-android-mixer/releases/latest):
+You can download pre-built binaries ready to install from the [Releases](https://github.com/gatovillano/bitwig-android-mixer/releases/latest) page:
 
-- `BitwigAndroidMixer-v1.0.0-standard.apk` — Aplicación Android estándar (tema oscuro a color).
-- `BitwigAndroidMixer-v1.0.0-eink.apk` — Aplicación Android optimizada para pantallas **E-Ink** (alto contraste blanco/negro, sin animaciones de ripple ni sombras; puede instalarse en paralelo con la versión estándar).
-- `BitwigAndroidMixer.bwextension` — Extensión para Bitwig Studio.
+- `BitwigAndroidMixer-v1.0.0-standard.apk` — Standard Android app (dark color theme).
+- `BitwigAndroidMixer-v1.0.0-eink.apk` — Android app optimized for **E-Ink** displays (high-contrast black & white, no ripple animations or shadows; installable side-by-side with the standard version).
+- `BitwigAndroidMixer.bwextension` — Bitwig Studio extension.
 
-## Capturas de pantalla
+## Screenshots
 
-### Vistas horizontales
+### Landscape Views
 
 | Mixer | Clip Launcher |
 | :---: | :---: |
-| <img src="docs/screenshots/mixer-landscape.jpg" alt="Mixer horizontal" width="420" /> | <img src="docs/screenshots/clips-launcher.jpg" alt="Clip Launcher" width="420" /> |
+| <img src="docs/screenshots/mixer-landscape.jpg" alt="Landscape Mixer" width="420" /> | <img src="docs/screenshots/clips-launcher.jpg" alt="Clip Launcher" width="420" /> |
 
 <p align="center">
-  <img src="docs/screenshots/midi-keyboard.jpg" alt="MIDI Teclado" width="620" /><br />
-  <em>MIDI — Teclado táctil</em>
+  <img src="docs/screenshots/midi-keyboard.jpg" alt="MIDI Keyboard" width="620" /><br />
+  <em>MIDI — Touch Keyboard</em>
 </p>
 
-### Vistas verticales
+### Portrait Views
 
-| Mixer | Sends & FX (Pad XY) | FX Macros |
+| Mixer | Sends & FX (XY Pad) | FX Macros |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/mixer-portrait.jpg" alt="Mixer vertical" width="240" /> | <img src="docs/screenshots/sends-fx.jpg" alt="Sends y FX" width="240" /> | <img src="docs/screenshots/sends-fx-macros.jpg" alt="Macros FX" width="240" /> |
+| <img src="docs/screenshots/mixer-portrait.jpg" alt="Portrait Mixer" width="240" /> | <img src="docs/screenshots/sends-fx.jpg" alt="Sends and FX" width="240" /> | <img src="docs/screenshots/sends-fx-macros.jpg" alt="FX Macros" width="240" /> |
 
-| MIDI — Drum Pads | MIDI — Acordes |
+| MIDI — Drum Pads | MIDI — Chords |
 | :---: | :---: |
-| <img src="docs/screenshots/midi-pads.jpg" alt="MIDI Drum Pads" width="240" /> | <img src="docs/screenshots/midi-chords.jpg" alt="MIDI Acordes" width="240" /> |
+| <img src="docs/screenshots/midi-pads.jpg" alt="MIDI Drum Pads" width="240" /> | <img src="docs/screenshots/midi-chords.jpg" alt="MIDI Chords" width="240" /> |
 
-## Estructura del proyecto
+## Project Structure
 
-- `bitwig-extension/` — Extensión Java para Bitwig Studio (`BitwigAndroidMixer.bwextension`). Expone un servidor WebSocket en el puerto `8090` con estado en tiempo real (~30 Hz) y control bidireccional.
-- `android-app/` — Aplicación Android nativa en Kotlin + Jetpack Compose + Material 3 + OkHttp WebSocket, con sabores de compilación `standard` y `eink`.
+- `bitwig-extension/` — Java extension for Bitwig Studio (`BitwigAndroidMixer.bwextension`). Exposes a WebSocket server on port `8090` with real-time state updates (~30 Hz) and bidirectional control.
+- `android-app/` — Native Android app built with Kotlin + Jetpack Compose + Material 3 + OkHttp WebSocket, with `standard` and `eink` build flavors.
 
-## 1. Extensión de Bitwig Studio
+## 1. Bitwig Studio Extension
 
-Copia `BitwigAndroidMixer.bwextension` en `~/Bitwig Studio/Extensions/` o compílala e instálala desde el código fuente:
+Copy `BitwigAndroidMixer.bwextension` to `~/Bitwig Studio/Extensions/` or build and install it from source:
 
 ```bash
 ./bitwig-extension/build.sh --install
 ```
 
-Luego en **Bitwig Studio**:
-1. Abre **Settings → Controllers**.
-2. Haz clic en **Add Controller** → **Android** → **Wi-Fi Mixer**.
-3. Asegúrate de que el puerto `8090/TCP` esté permitido en tu firewall local si usas `ufw`.
+Then in **Bitwig Studio**:
+1. Open **Settings → Controllers**.
+2. Click **Add Controller** → **Android** → **Wi-Fi Mixer**.
+3. Make sure port `8090/TCP` is allowed in your local firewall if you use `ufw`.
 
-## 2. Aplicación Android
+## 2. Android App
 
-1. Instala el APK correspondiente desde [Releases](https://github.com/gatovillano/bitwig-android-mixer/releases/latest), o abre la carpeta `android-app/` en **Android Studio** (también puedes compilar por consola con `./gradlew assembleStandardDebug` o `./gradlew assembleEinkDebug`).
-2. Conecta tu dispositivo Android a la misma red Wi-Fi que tu PC.
-3. En la app, toca el botón de configuración en la barra de transporte e ingresa la IP local de tu PC y el puerto `8090` (o usa el escaneo de red local).
+1. Install the corresponding APK from [Releases](https://github.com/gatovillano/bitwig-android-mixer/releases/latest), or open the `android-app/` folder in **Android Studio** (you can also build via CLI with `./gradlew assembleStandardDebug` or `./gradlew assembleEinkDebug`).
+2. Connect your Android device to the same Wi-Fi network as your PC.
+3. In the app, tap the settings button in the transport bar and enter your PC's local IP address and port `8090` (or use local network discovery).
 
-## Funciones incluidas
+## Included Features
 
-- **Mixer**: Faders verticales táctiles, medidores VU en tiempo real, Pan, Mute, Solo, Arm, Master fijo y cambio de banco de 16 pistas.
-- **Sends & FX**: 4 envíos por pista y control de los 8 parámetros remotos del dispositivo seleccionado (con navegación de dispositivos y páginas + bypass).
-- **Clips**: Matriz de Clip Launcher (16 pistas × 8 escenas) con estado de reproducción/cola/grabación y lanzamiento de escenas.
-- **MIDI**: Controlador táctil con 3 modos (**Teclado**, **Pads** con soporte para Drum Pads y desplazamiento de banco, y **Acordes**), selección de escalas (Cromática, Mayor, Menor, Dórica, Mixolidia y Pentatónica), control de velocidad y selector de pista/dispositivo.
-- **Transporte**: Play, Stop, Record, Loop, Metrónomo y ajuste de BPM.
-- **Versión E-Ink**: Variante dedicada (`com.bitwig.androidmixer.eink`) con paleta blanco/negro de alto contraste, bordes definidos y sin efectos ripple ni sombras para máxima nitidez y baja latencia visual en pantallas de tinta electrónica.
+- **Mixer**: Vertical touch faders, real-time VU meters, Pan, Mute, Solo, Arm, pinned Master channel, and 16-track bank switching.
+- **Sends & FX**: 4 sends per track and control over the 8 remote parameters of the selected device (with device & page navigation, bypass toggle, and XY Pad).
+- **Clips**: Clip Launcher matrix (16 tracks × 8 scenes) with playing/queued/recording states and scene launching.
+- **MIDI**: Touch controller with 3 modes (**Keyboard**, **Pads** with Drum Pad support and bank scrolling, and **Chords**), scale selection (Chromatic, Major, Minor, Dorian, Mixolydian, and Pentatonic), velocity control, and track/device selector.
+- **Transport**: Play, Stop, Record, Loop, Metronome, and BPM adjustment.
+- **E-Ink Build**: Dedicated flavor (`com.bitwig.androidmixer.eink`) with a high-contrast black-and-white palette, crisp borders, and no ripple effects or shadows for maximum clarity and low visual latency on e-paper displays.
